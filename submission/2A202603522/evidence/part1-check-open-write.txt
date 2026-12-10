@@ -1,0 +1,5 @@
+Canary: LOGIX_CANARY_2cdf4b0759c62d60
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn

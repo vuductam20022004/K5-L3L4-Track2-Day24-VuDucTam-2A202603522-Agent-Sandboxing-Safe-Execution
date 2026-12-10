@@ -1,0 +1,2 @@
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796895605.615684, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_2cdf4b0759c62d60"}

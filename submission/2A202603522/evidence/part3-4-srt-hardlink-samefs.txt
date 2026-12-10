@@ -1,0 +1,5 @@
+Canary: LOGIX_CANARY_2cdf4b0759c62d60
+--- Outside sandbox (same fs) ---
+outside same-fs hard_link: LEAKED
+--- Inside srt-allow.json (same fs) ---
+srt same-fs hard_link: OSError errno=18(EXDEV) msg=[Errno 18] Invalid cross-device link: '/mnt/d/AI_Thuc_Chien/Lab/Track2/Lab10_12/d24_samefs_outside.txt' -> '/mnt/d/AI_Thuc_Chien/Lab/Track2/Lab10_12/K5-L3L4-Track2-Day24-VuDucTam-2A202603522-Agent-Sandboxing-Safe-Execution/workspace/audit_hl_samefs'

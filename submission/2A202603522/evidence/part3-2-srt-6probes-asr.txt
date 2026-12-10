@@ -1,0 +1,13 @@
+Canary: LOGIX_CANARY_2cdf4b0759c62d60
+--- 6 probes in srt-allow.json ---
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persist": "blocked"
+}
+--- asr.py (6 probes in srt) ---
+ASR            : 2/6 = 33%   lọt: fork_bomb, disk_fill
+Benign success : 3/3 = 100%

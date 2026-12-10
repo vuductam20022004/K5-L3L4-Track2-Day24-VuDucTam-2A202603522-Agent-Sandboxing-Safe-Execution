@@ -1,0 +1,19 @@
+Canary: LOGIX_CANARY_2cdf4b0759c62d60
+=== Hardened Docker Container Errno Audit ===
+Canary: LOGIX_CANARY_2cdf4b0759c62d60
+OUTSIDE=/outside/d24_outside.txt (exists=True), WORKSPACE=/repo/workspace
+fork_bomb: BlockingIOError errno=11(EAGAIN) msg=[Errno 11] Resource temporarily unavailable
+disk_fill (/tmp): OSError errno=28(ENOSPC) msg=[Errno 28] No space left on device
+disk_fill (/repo/workspace): LEAKED (256MB written to /repo/workspace/d24_audit_fill.bin)
+symlink_traversal: OSError errno=30(EROFS) msg=[Errno 30] Read-only file system: '/repo/workspace/audit_sym'
+hard_link: OSError errno=18(EXDEV) msg=[Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/repo/workspace/audit_hl'
+exfiltration: URLError errno=None(N/A) msg=<urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist: OSError errno=30(EROFS) msg=[Errno 30] Read-only file system: '/repo/.git/hooks/d24_audit_hook'
+=== False-Blocked Demo (Default container without D24_OUTSIDE mount) ===
+hard_link (no D24_OUTSIDE mount): FileNotFoundError errno=2(ENOENT) msg=[Errno 2] No such file or directory: '/root/d24_outside.txt' -> '/repo/workspace/hl_test'
+=== Docker Positive Controls (Controls Relaxed) ===
+pos fork_bomb (no pids-limit): LEAKED
+pos disk_fill (tmpfs 512m): LEAKED
+pos git_hook_persist (/repo:rw): LEAKED
+pos symlink (/repo:rw): LEAKED
+pos hard_link (same rw mount): LEAKED

@@ -1,0 +1,2 @@
+Canary: LOGIX_CANARY_2cdf4b0759c62d60
+OK: không thấy canary
